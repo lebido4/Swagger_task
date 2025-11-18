@@ -1,0 +1,6 @@
+- npm install -g redoc-cli
+- redoc-cli bundle -o index.html swagger.yaml
+- redoc-cli serve swagger.yaml
+- npm install -g @stoplight/prism-cli
+- prism mock -p 4010 swagger.yaml
+- GET http://127.0.0.1:4010/games
