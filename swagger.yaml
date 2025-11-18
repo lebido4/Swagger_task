@@ -1,0 +1,83 @@
+openapi: "3.0.0"
+info:
+  version: "1.0.0"
+  title: "Video Games Store API"
+  description: "API для работы с каталогом видеоигр, пользователями и заказами."
+servers:
+  - url: "http://localhost:4010"
+
+paths:
+  /games:
+    get:
+      summary: "Список всех игр"
+      operationId: "listGames"
+      tags:
+        - "Games"
+      responses:
+        '200':
+          description: "Список игр"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Game"
+    post:
+      summary: "Добавить новую игру"
+      operationId: "addGame"
+      tags:
+        - "Games"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Game"
+      responses:
+        '201':
+          description: "Игра добавлена"
+
+  /games/{gameId}:
+    get:
+      summary: "Получить информацию об игре по ID"
+      operationId: "getGameById"
+      tags:
+        - "Games"
+      parameters:
+        - name: "gameId"
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: "Информация об игре"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Game"
+        '404':
+          description: "Игра не найдена"
+
+components:
+  schemas:
+    Game:
+      type: object
+      required:
+        - id
+        - name
+        - price
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Cyberpunk 2077"
+        genre:
+          type: string
+          example: "RPG"
+        price:
+          type: number
+          format: float
+          example: 59.99
